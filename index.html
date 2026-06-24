@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Isai · Royal Tamil Music</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div id="notes-container"></div>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo"><h1>Isai <span>MUSIC</span></h1></div>
+      <div class="header-stats">
+        <div class="stat-item"><i class="fas fa-music"></i> <strong id="totalSongs">0</strong></div>
+        <div class="stat-item"><i class="fas fa-heart"></i> <strong id="totalFavs">0</strong></div>
+        <div class="stat-item"><i class="fas fa-clock-rotate-left"></i> <strong id="recentCount">0</strong></div>
+        <div class="stat-item"><i class="fas fa-fire"></i> <strong id="trendingCount">0</strong></div>
+      </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-wrap">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search Tamil songs, artists..." autocomplete="off" />
+        <div class="search-actions">
+          <button class="voice" id="voiceBtn"><i class="fas fa-microphone"></i></button>
+          <button id="clearBtn"><i class="fas fa-times-circle"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHIPS -->
+    <div class="chips" id="filterChips">
+      <span class="chip active" data-filter="all">All</span>
+      <span class="chip" data-filter="tamil">Tamil</span>
+      <span class="chip" data-filter="melody">Melody</span>
+      <span class="chip" data-filter="love">Love</span>
+      <span class="chip" data-filter="mass">Mass</span>
+      <span class="chip" data-filter="devotional">Devotional</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  BIG VERTICAL GLASS CARD — ONE ROW, GLASS BACKGROUND          -->
+    <!-- ============================================================ -->
+    <div class="glass-master">
+
+      <!-- Trending -->
+      <div class="section-title">
+        <h3><i class="fas fa-fire"></i> Trending</h3>
+        <span class="badge">Top 10</span>
+      </div>
+      <div class="scroll-wrap" id="trendingScroll"></div>
+
+      <!-- Recently Played -->
+      <div class="section-title">
+        <h3><i class="fas fa-clock-rotate-left"></i> Recently Played</h3>
+      </div>
+      <div class="scroll-wrap" id="recentScroll"></div>
+
+      <!-- Results (all song cards) -->
+      <div id="results" class="results"></div>
+
+    </div>
+    <!-- end glass-master -->
+
+  </div>
+
+  <!-- PLAYER -->
+  <div class="player" id="playerBar">
+    <div class="player-left">
+      <img id="playerImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23141414'/%3E%3Ctext x='20' y='26' text-anchor='middle' font-size='18' fill='%23555'%3E🎵%3C/text%3E%3C/svg%3E" alt="cover" />
+      <div class="player-meta">
+        <div class="p-title" id="playerSong">Select a song</div>
+        <div class="p-artist" id="playerArtist">—</div>
+      </div>
+    </div>
+    <div class="player-center">
+      <button id="prevBtn"><i class="fas fa-step-backward"></i></button>
+      <button class="play-btn" id="playBtn"><i class="fas fa-play"></i></button>
+      <button id="nextBtn"><i class="fas fa-step-forward"></i></button>
+    </div>
+    <div class="progress-wrap">
+      <span class="time-label" id="currentTime">0:00</span>
+      <input type="range" id="progressBar" min="0" max="100" value="0" />
+      <span class="time-label" id="totalTime">0:00</span>
+    </div>
+    <div class="player-right">
+      <i class="fas fa-volume-up" id="volumeIcon"></i>
+      <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="0.8" />
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Added to favs</span></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
